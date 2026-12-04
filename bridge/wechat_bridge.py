@@ -32,6 +32,15 @@ import traceback
 import urllib.error
 import urllib.request
 
+# 桥接依赖 Windows 微信客户端（UIA + 本地数据库）；非 Windows 直接给出明确错误退出，
+# 而不是让上层拿到一串 import/初始化失败。
+if sys.platform != "win32":
+    sys.stderr.write(
+        "此桥接依赖 Windows 微信客户端（UI 自动化 + 本地数据库），当前平台 %s 不支持。\n"
+        % sys.platform
+    )
+    sys.exit(2)
+
 # 有些嵌入式 Python 探测不到可写的临时目录（C 盘 TEMP 被安全软件拦住时会这样），
 # 这里兜底指到桥目录下自己的 tmp/，否则 tempfile.gettempdir() 会直接抛 FileNotFoundError。
 try:

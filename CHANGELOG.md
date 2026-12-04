@@ -2,6 +2,12 @@
 
 版本号规矩：每改一次 +0.0.1，末位满 10 进位。
 
+## 1.4.1
+
+- **跨平台安装不再按 Windows 路径找解释器**：venv 解释器按平台取（Windows `Scripts\python.exe`，其他 `bin/python`），自带运行环境同理；`找解释器` 在非 Windows 上只找 `python3` / `python`，不再拼 `LOCALAPPDATA` 下的 Windows 路径。
+- **非 Windows 给出明确原因**：点「装依赖」「启动」时直接提示「本插件桥接依赖 Windows 微信客户端（UI 自动化发送 + 本地数据库读取），当前平台是 linux，桥接无法运行」，而不是 `spawn .../Scripts/python.exe ENOENT`。
+- **桥脚本兜底**：`wechat_bridge.py` 在非 Windows 上启动即写一行「仅支持 Windows」并 `sys.exit(2)`，避免上层把一长串 import 失败误判成配置问题。
+
 ## 1.4.0
 
 - **入站白名单**：设置里多了一项「入站白名单」。默认留空 = 谁都能发进来（跟以前一样）；填了之后只有名单里的 wxid / 昵称能触发一轮，其他人连模型都不会起，日志里记一句就丢掉。主人永远放行，不用写进来。
